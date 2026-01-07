@@ -1,0 +1,2956 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consultant Skills Assessment</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+        :root {
+            --primary: #1a365d;
+            --primary-light: #2c5282;
+            --accent: #d97706;
+            --accent-light: #f59e0b;
+            --bg: #fafaf9;
+            --surface: #ffffff;
+            --text: #1c1917;
+            --text-light: #57534e;
+            --border: #e7e5e4;
+            --success: #059669;
+            --shadow: rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Work Sans', sans-serif;
+            background: linear-gradient(135deg, #fafaf9 0%, #f5f5f4 100%);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header h1 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .header p {
+            font-size: 1.125rem;
+            color: var(--text-light);
+            font-weight: 400;
+        }
+
+        .card {
+            background: var(--surface);
+            border-radius: 16px;
+            padding: 2.5rem;
+            box-shadow: 0 4px 24px var(--shadow);
+            margin-bottom: 2rem;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            box-shadow: 0 8px 32px var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+            font-size: 0.95rem;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+        }
+
+        select {
+            width: 100%;
+            padding: 1rem 1.25rem;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: 'Work Sans', sans-serif;
+            color: var(--text);
+            background: var(--surface);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%231a365d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1.25rem center;
+            padding-right: 3rem;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.1);
+        }
+
+        .category-section {
+            margin-top: 2rem;
+            animation: expandIn 0.4s ease-out;
+        }
+
+        @keyframes expandIn {
+            from { opacity: 0; max-height: 0; }
+            to { opacity: 1; max-height: 2000px; }
+        }
+
+        .category-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            padding: 1.25rem 1.5rem;
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+            margin-bottom: 1rem;
+        }
+
+        .category-header:hover {
+            transform: translateX(4px);
+            box-shadow: 0 4px 16px rgba(26, 54, 93, 0.2);
+        }
+
+        .category-header h3 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+
+        .chevron {
+            transition: transform 0.3s ease;
+            font-size: 1.5rem;
+        }
+
+        .chevron.open {
+            transform: rotate(180deg);
+        }
+
+        .category-content {
+            padding: 1.5rem;
+            background: #fafaf9;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+        }
+
+        .tool-item {
+            background: var(--surface);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .tool-item:hover {
+            box-shadow: 0 4px 12px var(--shadow);
+            border-color: var(--accent-light);
+        }
+
+        .tool-checkbox {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+            cursor: pointer;
+        }
+
+        .tool-checkbox input[type="checkbox"] {
+            width: 22px;
+            height: 22px;
+            margin-right: 0.75rem;
+            cursor: pointer;
+            accent-color: var(--accent);
+        }
+
+        .tool-checkbox label {
+            margin: 0;
+            cursor: pointer;
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: var(--text);
+            text-transform: none;
+            letter-spacing: normal;
+        }
+
+        .tool-inputs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .input-group label {
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-light);
+        }
+
+        .input-group input[type="number"] {
+            padding: 0.75rem;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: 'Work Sans', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .input-group input[type="number"]:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.1);
+        }
+
+        .confidence-slider {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .slider-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        input[type="range"] {
+            flex: 1;
+            height: 8px;
+            border-radius: 4px;
+            background: linear-gradient(to right, #e7e5e4 0%, var(--accent) 100%);
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--accent);
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(217, 119, 6, 0.3);
+            transition: all 0.2s ease;
+        }
+
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+            box-shadow: 0 4px 12px rgba(217, 119, 6, 0.4);
+        }
+
+        input[type="range"]::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--accent);
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 2px 8px rgba(217, 119, 6, 0.3);
+        }
+
+        .slider-value {
+            font-weight: 600;
+            color: var(--accent);
+            font-size: 1.1rem;
+            min-width: 30px;
+            text-align: center;
+        }
+
+        .non-tool-section {
+            background: var(--surface);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            border: 1px solid var(--border);
+        }
+
+        .non-tool-section h4 {
+            font-family: 'Crimson Pro', serif;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            color: white;
+            border: none;
+            padding: 1.25rem 3rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: block;
+            margin: 3rem auto 0;
+            font-family: 'Work Sans', sans-serif;
+            letter-spacing: 0.02em;
+            box-shadow: 0 4px 16px rgba(217, 119, 6, 0.3);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(217, 119, 6, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Results Page Styles */
+        .results-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            border-radius: 16px;
+            color: white;
+        }
+
+        .results-header h2 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .results-section {
+            margin-bottom: 2rem;
+        }
+
+        .results-section h3 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid var(--accent);
+        }
+
+        .score-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .score-card {
+            background: var(--surface);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 2px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .score-card:hover {
+            border-color: var(--accent);
+            box-shadow: 0 4px 16px var(--shadow);
+        }
+
+        .score-card h4 {
+            font-size: 1.05rem;
+            color: var(--text);
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+
+        .score-display {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .score-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            font-family: 'Crimson Pro', serif;
+            color: var(--accent);
+        }
+
+        .score-label {
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .score-label.experienced {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .score-label.moderate {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .score-label.highly-skilled {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .score-label.expert {
+            background: #fce7f3;
+            color: #9f1239;
+        }
+
+        .tools-list {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .tool-result {
+            background: var(--surface);
+            padding: 1.25rem;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .tool-result-name {
+            font-weight: 600;
+            color: var(--text);
+            font-size: 1.05rem;
+        }
+
+        .tool-result-details {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            color: var(--text-light);
+        }
+
+        .tool-result-detail {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .tool-result-detail-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.25rem;
+        }
+
+        .tool-result-detail-value {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--primary);
+        }
+
+        .back-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 1rem 2.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: block;
+            margin: 2rem auto;
+            font-family: 'Work Sans', sans-serif;
+        }
+
+        .back-btn:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+        }
+
+        /* Pre-Qualification Styles */
+        .prequalification-page {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .requirement-card {
+            background: var(--surface);
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            border: 2px solid var(--border);
+        }
+
+        .requirement-card h4 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .requirement-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .requirement-option {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .requirement-option:hover {
+            border-color: var(--accent-light);
+            background: #fafaf9;
+        }
+
+        .requirement-option.selected {
+            border-color: var(--accent);
+            background: rgba(217, 119, 6, 0.05);
+        }
+
+        .requirement-option input[type="radio"] {
+            margin-right: 1rem;
+            accent-color: var(--accent);
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .requirement-option label {
+            margin: 0;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--text);
+            text-transform: none;
+            letter-spacing: normal;
+            font-size: 1rem;
+            flex: 1;
+        }
+
+        .rejection-message {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            padding: 2.5rem;
+            border-radius: 16px;
+            text-align: center;
+            border: 2px solid #f59e0b;
+        }
+
+        .rejection-message h3 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2rem;
+            color: #92400e;
+            margin-bottom: 1rem;
+        }
+
+        .rejection-message p {
+            color: #78350f;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .rejection-resources {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-top: 1.5rem;
+            text-align: left;
+        }
+
+        .rejection-resources h4 {
+            font-family: 'Crimson Pro', serif;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .rejection-resources ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .rejection-resources li {
+            padding: 0.5rem 0;
+            color: var(--text);
+        }
+
+        .rejection-resources li:before {
+            content: "→ ";
+            color: var(--accent);
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+
+        .continue-btn {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            color: white;
+            border: none;
+            padding: 1.25rem 3rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: block;
+            margin: 2rem auto 0;
+            font-family: 'Work Sans', sans-serif;
+            letter-spacing: 0.02em;
+            box-shadow: 0 4px 16px rgba(217, 119, 6, 0.3);
+        }
+
+        .continue-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(217, 119, 6, 0.4);
+        }
+
+        .continue-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .schedule-interview-btn {
+            background: linear-gradient(135deg, var(--success) 0%, #059669 100%);
+            color: white;
+            border: none;
+            padding: 1.25rem 3rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: block;
+            margin: 1.5rem auto;
+            font-family: 'Work Sans', sans-serif;
+            letter-spacing: 0.02em;
+            box-shadow: 0 4px 16px rgba(5, 150, 105, 0.3);
+        }
+
+        .schedule-interview-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(5, 150, 105, 0.4);
+        }
+
+        /* Temperament Assessment Styles */
+        .temperament-section {
+            margin-bottom: 2.5rem;
+        }
+
+        .temperament-section h3 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .question-card {
+            background: var(--surface);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .question-card:hover {
+            box-shadow: 0 4px 12px var(--shadow);
+        }
+
+        .question-text {
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 1rem;
+            font-size: 1.05rem;
+        }
+
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .radio-option:hover {
+            border-color: var(--accent-light);
+            background: #fafaf9;
+        }
+
+        .radio-option input[type="radio"] {
+            margin-right: 0.75rem;
+            accent-color: var(--accent);
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .radio-option label {
+            margin: 0;
+            cursor: pointer;
+            font-weight: 400;
+            color: var(--text);
+            text-transform: none;
+            letter-spacing: normal;
+            font-size: 1rem;
+        }
+
+        .radio-option.selected {
+            border-color: var(--accent);
+            background: rgba(217, 119, 6, 0.05);
+        }
+
+        .scale-group {
+            display: flex;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+
+        .scale-option {
+            flex: 1;
+            text-align: center;
+            padding: 1rem 0.5rem;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .scale-option:hover {
+            border-color: var(--accent-light);
+        }
+
+        .scale-option.selected {
+            border-color: var(--accent);
+            background: var(--accent);
+            color: white;
+        }
+
+        .scale-option input[type="radio"] {
+            display: none;
+        }
+
+        .scale-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            font-family: 'Crimson Pro', serif;
+        }
+
+        .scale-label {
+            font-size: 0.75rem;
+            margin-top: 0.25rem;
+        }
+
+        .year-input-question {
+            margin-top: 1rem;
+        }
+
+        .year-input-question input[type="number"] {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: 'Work Sans', sans-serif;
+        }
+
+        .year-input-question input[type="number"]:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.1);
+        }
+
+        .progress-indicator {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .progress-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .progress-dot.active {
+            background: var(--accent);
+            transform: scale(1.3);
+        }
+
+        .progress-dot.completed {
+            background: var(--success);
+        }
+
+        /* Career Hub Styles */
+        .career-hub {
+            margin-top: 3rem;
+            padding-top: 3rem;
+            border-top: 3px solid var(--accent);
+        }
+
+        .profile-confirmation {
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, var(--success) 0%, #059669 100%);
+            border-radius: 16px;
+            color: white;
+            margin-bottom: 3rem;
+        }
+
+        .profile-confirmation h3 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-confirmation p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+
+        .hub-section {
+            margin-bottom: 3rem;
+        }
+
+        .hub-section h3 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .job-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .job-card {
+            background: var(--surface);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 2px solid var(--border);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .job-card:hover {
+            border-color: var(--accent);
+            box-shadow: 0 8px 24px var(--shadow);
+            transform: translateY(-4px);
+        }
+
+        .job-match {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .job-title {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .job-company {
+            color: var(--text-light);
+            margin-bottom: 0.75rem;
+        }
+
+        .job-salary {
+            color: var(--success);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            font-size: 1.05rem;
+        }
+
+        .job-btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            border: none;
+            padding: 0.75rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Work Sans', sans-serif;
+        }
+
+        .job-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(26, 54, 93, 0.3);
+        }
+
+        .skills-chart {
+            background: var(--surface);
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .skill-bar-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .skill-bar-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .skill-bar-name {
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .skill-bar-percentage {
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .skill-bar-track {
+            height: 12px;
+            background: var(--border);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .skill-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent) 0%, var(--accent-light) 100%);
+            border-radius: 6px;
+            transition: width 1s ease-out;
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .course-card {
+            background: var(--surface);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 2px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .course-card:hover {
+            border-color: var(--accent-light);
+            box-shadow: 0 4px 16px var(--shadow);
+        }
+
+        .course-badge {
+            display: inline-block;
+            background: #5624d0;
+            color: white;
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .course-title {
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .course-duration {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .course-btn {
+            width: 100%;
+            background: #5624d0;
+            color: white;
+            border: none;
+            padding: 0.75rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Work Sans', sans-serif;
+        }
+
+        .course-btn:hover {
+            background: #3b1f8f;
+            transform: translateY(-2px);
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .modal {
+            background: var(--surface);
+            padding: 2.5rem;
+            border-radius: 16px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.3s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modal-icon {
+            text-align: center;
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .modal h3 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.8rem;
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .modal p {
+            text-align: center;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .modal-btn {
+            width: 100%;
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 1rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Work Sans', sans-serif;
+        }
+
+        .modal-btn:hover {
+            background: var(--accent-light);
+        }
+
+        .temperament-scores {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .temperament-card {
+            background: linear-gradient(135deg, var(--surface) 0%, #fafaf9 100%);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 2px solid var(--border);
+            text-align: center;
+        }
+
+        .temperament-card h4 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .temperament-score {
+            font-size: 3rem;
+            font-weight: 700;
+            font-family: 'Crimson Pro', serif;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .temperament-description {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            line-height: 1.5;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 2rem 1rem;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .card {
+                padding: 1.5rem;
+            }
+
+            .tool-inputs {
+                grid-template-columns: 1fr;
+            }
+
+            .score-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .scale-group {
+                flex-direction: column;
+            }
+
+            .job-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .courses-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .temperament-scores {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        // Pre-qualification questions
+        const preQualQuestions = {
+            location: {
+                question: "Are you currently residing in Japan with valid work authorization?",
+                options: [
+                    { value: 'visa', text: 'Yes, I have a work visa', qualifies: true },
+                    { value: 'citizen', text: 'Yes, I\'m a Japanese citizen/PR holder', qualifies: true },
+                    { value: 'relocating', text: 'No, but I\'m planning to relocate', qualifies: false },
+                    { value: 'outside', text: 'No, I\'m based outside Japan', qualifies: false }
+                ]
+            },
+            japanese: {
+                question: "What is your Japanese language proficiency level?",
+                options: [
+                    { value: 'n1', text: 'Native/Fluent (Business level - JLPT N1)', qualifies: true },
+                    { value: 'n2', text: 'Advanced (Business capable - JLPT N2)', qualifies: true },
+                    { value: 'n3', text: 'Intermediate (Conversational - JLPT N3)', qualifies: true },
+                    { value: 'n4', text: 'Beginner (JLPT N4 or below)', qualifies: false },
+                    { value: 'none', text: 'None', qualifies: false }
+                ]
+            },
+            business: {
+                question: "Can you conduct business meetings in Japanese?",
+                options: [
+                    { value: 'fluent', text: 'Yes, fluently', qualifies: true },
+                    { value: 'assistance', text: 'Yes, with some assistance', qualifies: true },
+                    { value: 'no', text: 'No, I require English for business', qualifies: false }
+                ]
+            }
+        };
+
+        const rejectionMessages = {
+            location: {
+                title: "Thank You For Your Interest",
+                message: "We currently only work with candidates who have valid work authorization in Japan.",
+                resources: [
+                    "Explore Japan work visa options at japan.go.jp/work",
+                    "Consider the Highly Skilled Professional visa program",
+                    "Research company-sponsored work visas"
+                ],
+                cta: "Feel free to reapply once you have secured authorization to work in Japan. Best of luck with your career journey!"
+            },
+            japanese: {
+                title: "Thank You For Your Interest",
+                message: "Most of our client roles require Japanese proficiency at JLPT N3 level or higher.",
+                resources: [
+                    "JLPT Official Site: jlpt.jp",
+                    "Recommended Language Schools in Tokyo",
+                    "Online Japanese courses on Udemy",
+                    "Language exchange programs in your area"
+                ],
+                cta: "Please reapply once you've achieved N3 level or higher. We look forward to working with you in the future!"
+            },
+            business: {
+                title: "Thank You For Your Interest",
+                message: "Our clients require candidates who can conduct business meetings and communications in Japanese.",
+                resources: [
+                    "Business Japanese courses (Keigo, honorifics)",
+                    "Japanese corporate internship programs",
+                    "Language exchange with business professionals",
+                    "Practice through Japanese business networking events"
+                ],
+                cta: "Please reapply when you're comfortable conducting business in Japanese. We're excited to work with you once you're ready!"
+            }
+        };
+
+        // Data structure for all roles and their categories
+        const jobData = {
+            'IT': {
+                'Programming Languages': {
+                    hasTools: true,
+                    tools: ['Python', 'R', 'C++', 'Java', 'SQL', 'JavaScript', 'C#', 'Go', 'Ruby', 'PHP']
+                },
+                'Cloud Engineering': {
+                    hasTools: true,
+                    tools: ['AWS', 'Google Cloud Platform (GCP)', 'Microsoft Azure', 'Snowflake', 'IBM Cloud', 'Oracle Cloud']
+                },
+                'Database Administration': {
+                    hasTools: true,
+                    tools: ['Oracle Database', 'Teradata', 'Redgate', 'MySQL', 'PostgreSQL', 'MongoDB', 'Microsoft SQL Server']
+                },
+                'ETL Tools': {
+                    hasTools: true,
+                    tools: ['Informatica', 'IBM WebSphere', 'Talend', 'Apache NiFi', 'Microsoft SSIS', 'Pentaho', 'AWS Glue']
+                }
+            },
+            'E-Commerce': {
+                'E-Commerce Platforms': {
+                    hasTools: true,
+                    tools: ['Shopify', 'Magento/Adobe Commerce', 'WooCommerce', 'BigCommerce', 'Salesforce Commerce Cloud', 'SAP Commerce Cloud']
+                },
+                'SEO Tools': {
+                    hasTools: true,
+                    tools: ['SEMrush', 'Ahrefs', 'Moz Pro', 'Google Search Console', 'Screaming Frog', 'Yoast SEO']
+                },
+                'Sales Forecasting': {
+                    hasTools: true,
+                    tools: ['Salesforce', 'HubSpot', 'Zoho CRM', 'Oracle NetSuite', 'Microsoft Dynamics 365', 'Tableau', 'Power BI']
+                },
+                'Customer Segmentation': {
+                    hasTools: true,
+                    tools: ['Segment', 'Google Analytics 4', 'Adobe Analytics', 'Mixpanel', 'Amplitude', 'Heap']
+                },
+                'Content Optimization': {
+                    hasTools: true,
+                    tools: ['Optimizely', 'VWO (Visual Website Optimizer)', 'Google Optimize', 'Unbounce', 'Contentful', 'WordPress']
+                },
+                'Customer Service Tools': {
+                    hasTools: true,
+                    tools: ['Zendesk', 'Intercom', 'Freshdesk', 'Salesforce Service Cloud', 'LiveChat', 'Gorgias']
+                },
+                'Digital Marketing Software': {
+                    hasTools: true,
+                    tools: ['Google Ads', 'Facebook Ads Manager', 'HubSpot Marketing Hub', 'Mailchimp', 'Klaviyo', 'Hootsuite']
+                },
+                'Data Analysis': {
+                    hasTools: true,
+                    tools: ['Google Analytics', 'Adobe Analytics', 'Tableau', 'Power BI', 'Looker', 'SQL']
+                },
+                'Customer Insights': {
+                    hasTools: false,
+                    fields: [
+                        { name: 'Years analyzing customer behavior', key: 'customerBehavior' },
+                        { name: 'Years in customer research roles', key: 'customerResearch' }
+                    ]
+                },
+                'Financial Acumen': {
+                    hasTools: false,
+                    fields: [
+                        { name: 'Years managing P&L', key: 'plManagement' },
+                        { name: 'Years in budget management', key: 'budgetManagement' }
+                    ]
+                },
+                'Brand Management': {
+                    hasTools: false,
+                    fields: [
+                        { name: 'Years managing brand strategy', key: 'brandStrategy' },
+                        { name: 'Number of brand launches/repositions', key: 'brandLaunches' }
+                    ]
+                },
+                'User Experience Awareness': {
+                    hasTools: false,
+                    fields: [
+                        { name: 'Years collaborating with UX teams', key: 'uxCollaboration' },
+                        { name: 'Years in UX-focused roles', key: 'uxRoles' }
+                    ]
+                },
+                'Growth Strategy': {
+                    hasTools: false,
+                    fields: [
+                        { name: 'Years in growth/strategy roles', key: 'growthRoles' },
+                        { name: 'Number of growth initiatives led', key: 'growthInitiatives' }
+                    ]
+                }
+            },
+            'Finance Director': {
+                'Financial Planning & Analysis': {
+                    hasTools: true,
+                    tools: ['Adaptive Insights (Workday)', 'Anaplan', 'Prophix', 'Host Analytics', 'Board International', 'Excel (Advanced Financial Modeling)']
+                },
+                'Accounting': {
+                    hasTools: true,
+                    tools: ['SAP ERP', 'Oracle Financials', 'NetSuite', 'QuickBooks Enterprise', 'Sage Intacct', 'Microsoft Dynamics 365 Finance']
+                },
+                'Financial Reporting': {
+                    hasTools: true,
+                    tools: ['SAP BusinessObjects', 'Oracle Hyperion', 'IBM Cognos', 'Tableau', 'Power BI', 'BlackLine']
+                },
+                'Budgeting & Forecasting': {
+                    hasTools: true,
+                    tools: ['Adaptive Insights', 'Planful', 'Vena Solutions', 'Jedox', 'Prophix', 'Board International']
+                },
+                'Regulatory Reporting': {
+                    hasTools: true,
+                    tools: ['Workiva', 'ONESOURCE', 'Longview Tax', 'Trintech Cadency', 'Wolters Kluwer CCH Tagetik']
+                },
+                'Quantitative Financial Analysis': {
+                    hasTools: true,
+                    tools: ['Bloomberg Terminal', 'FactSet', 'Capital IQ', 'Refinitiv Eikon', 'MATLAB', 'Python (pandas, numpy)', 'R']
+                },
+                'Predictive Analysis': {
+                    hasTools: true,
+                    tools: ['Tableau', 'Power BI', 'Alteryx', 'SAS', 'SPSS', 'Python (scikit-learn, statsmodels)']
+                },
+                'Process Improvement': {
+                    hasTools: false,
+                    fields: [
+                        { name: 'Years of experience leading process improvement', key: 'processImprovement' },
+                        { name: 'Number of processes redesigned/optimized', key: 'processesOptimized' }
+                    ]
+                },
+                'Team Leadership': {
+                    hasTools: false,
+                    fields: [
+                        { name: 'Years in managerial roles', key: 'managerialYears' },
+                        { name: 'Number of direct reports managed', key: 'directReports' },
+                        { name: 'Team size managed', key: 'teamSize' }
+                    ]
+                },
+                'Stakeholder Management': {
+                    hasTools: false,
+                    fields: [
+                        { name: 'Years managing C-suite relationships', key: 'csuiteYears' },
+                        { name: 'Years managing board/investor relations', key: 'boardYears' }
+                    ]
+                }
+            }
+        };
+
+        // Temperament questions
+        const temperamentQuestions = {
+            experience: [
+                { id: 'exp1', text: 'How many years have you spent in leadership/strategic roles?', temperament: 'Leader' },
+                { id: 'exp2', text: 'How many years have you spent in quality assurance, compliance, or review-focused roles?', temperament: 'Reviewer' },
+                { id: 'exp3', text: 'How many years have you spent in hands-on execution or operational roles?', temperament: 'Operator' },
+                { id: 'exp4', text: 'How many years have you spent in consulting, advisory, or process improvement roles?', temperament: 'Consultant' }
+            ],
+            behavioral: [
+                {
+                    id: 'beh1',
+                    text: 'When starting a new project, you typically:',
+                    options: [
+                        { text: 'Define the vision and strategy first', temperament: 'Leader' },
+                        { text: 'Review similar past projects and best practices', temperament: 'Reviewer' },
+                        { text: 'Jump into execution and get things moving', temperament: 'Operator' },
+                        { text: 'Analyze the problem and recommend optimal approaches', temperament: 'Consultant' }
+                    ]
+                },
+                {
+                    id: 'beh2',
+                    text: "When a process isn't working well, you:",
+                    options: [
+                        { text: 'Rally the team and communicate a new direction', temperament: 'Leader' },
+                        { text: 'Audit the process to find compliance gaps or errors', temperament: 'Reviewer' },
+                        { text: 'Fix it myself and implement the solution quickly', temperament: 'Operator' },
+                        { text: 'Research alternatives and propose improvements', temperament: 'Consultant' }
+                    ]
+                },
+                {
+                    id: 'beh3',
+                    text: 'In team meetings, you most often:',
+                    options: [
+                        { text: 'Guide the discussion toward strategic goals', temperament: 'Leader' },
+                        { text: 'Point out risks, gaps, or areas needing review', temperament: 'Reviewer' },
+                        { text: 'Focus on action items and next steps', temperament: 'Operator' },
+                        { text: 'Offer insights and suggest alternative approaches', temperament: 'Consultant' }
+                    ]
+                },
+                {
+                    id: 'beh4',
+                    text: 'When given a complex task, you prefer to:',
+                    options: [
+                        { text: 'Delegate to the team and provide high-level direction', temperament: 'Leader' },
+                        { text: 'Ensure it meets all requirements and standards', temperament: 'Reviewer' },
+                        { text: 'Roll up your sleeves and complete it hands-on', temperament: 'Operator' },
+                        { text: 'Analyze it from multiple angles and optimize the approach', temperament: 'Consultant' }
+                    ]
+                },
+                {
+                    id: 'beh5',
+                    text: 'Your greatest strength is:',
+                    options: [
+                        { text: 'Inspiring and aligning people toward shared goals', temperament: 'Leader' },
+                        { text: 'Maintaining quality and catching what others miss', temperament: 'Reviewer' },
+                        { text: 'Getting things done efficiently and reliably', temperament: 'Operator' },
+                        { text: 'Solving problems creatively and strategically', temperament: 'Consultant' }
+                    ]
+                },
+                {
+                    id: 'beh6',
+                    text: 'When making decisions, you rely most on:',
+                    options: [
+                        { text: 'Vision for long-term impact and stakeholder alignment', temperament: 'Leader' },
+                        { text: 'Data, benchmarks, and established standards', temperament: 'Reviewer' },
+                        { text: 'Practical experience and what works operationally', temperament: 'Operator' },
+                        { text: 'Analysis of multiple options and strategic thinking', temperament: 'Consultant' }
+                    ]
+                },
+                {
+                    id: 'beh7',
+                    text: 'You feel most energized when:',
+                    options: [
+                        { text: 'Setting direction and seeing others execute your vision', temperament: 'Leader' },
+                        { text: 'Ensuring accuracy and preventing errors', temperament: 'Reviewer' },
+                        { text: 'Completing tasks and seeing tangible results', temperament: 'Operator' },
+                        { text: 'Solving complex problems and improving systems', temperament: 'Consultant' }
+                    ]
+                },
+                {
+                    id: 'beh8',
+                    text: 'Others would describe you as:',
+                    options: [
+                        { text: 'Visionary and influential', temperament: 'Leader' },
+                        { text: 'Detail-oriented and thorough', temperament: 'Reviewer' },
+                        { text: 'Reliable and action-oriented', temperament: 'Operator' },
+                        { text: 'Insightful and innovative', temperament: 'Consultant' }
+                    ]
+                }
+            ],
+            rating: [
+                { id: 'rate1', text: 'I am comfortable establishing strategy and long-term vision', temperament: 'Leader' },
+                { id: 'rate2', text: 'I regularly communicate with senior stakeholders or executives', temperament: 'Leader' },
+                { id: 'rate3', text: 'I prefer guiding teams rather than doing hands-on work', temperament: 'Leader' },
+                { id: 'rate4', text: 'I excel at identifying errors, risks, or compliance issues', temperament: 'Reviewer' },
+                { id: 'rate5', text: 'I enjoy analyzing data to ensure quality and accuracy', temperament: 'Reviewer' },
+                { id: 'rate6', text: 'I regularly compare work against benchmarks or standards', temperament: 'Reviewer' },
+                { id: 'rate7', text: 'I prefer executing tasks over strategic planning', temperament: 'Operator' },
+                { id: 'rate8', text: 'I am highly skilled at managing workflows and processes', temperament: 'Operator' },
+                { id: 'rate9', text: 'I thrive in hands-on, technical work', temperament: 'Operator' },
+                { id: 'rate10', text: 'I frequently provide strategic advice to improve processes', temperament: 'Consultant' },
+                { id: 'rate11', text: 'I enjoy training others and sharing knowledge', temperament: 'Consultant' },
+                { id: 'rate12', text: 'I look for creative solutions to complex problems', temperament: 'Consultant' }
+            ]
+        };
+
+        // Job postings (static mix)
+        const jobPostings = [
+            { title: 'Senior Data Engineer', company: 'Tech Startup in Shibuya', match: 92, salary: '¥8M - ¥12M' },
+            { title: 'E-Commerce Strategy Lead', company: 'Retail Giant', match: 87, salary: '¥7M - ¥10M' },
+            { title: 'Finance Director', company: 'International Corporation', match: 95, salary: '¥10M - ¥15M' },
+            { title: 'Cloud Solutions Architect', company: 'Global Consulting Firm', match: 89, salary: '¥9M - ¥13M' },
+            { title: 'Digital Marketing Manager', company: 'Fashion E-Commerce', match: 84, salary: '¥6M - ¥9M' },
+            { title: 'Senior Financial Analyst', company: 'Investment Bank', match: 91, salary: '¥8M - ¥11M' }
+        ];
+
+        // Tokyo skills data (dynamic by sector)
+        const tokyoSkills = {
+            'IT': [
+                { skill: 'Cloud Engineering (AWS/Azure)', demand: 94 },
+                { skill: 'Python & Data Analysis', demand: 89 },
+                { skill: 'SQL & Database Management', demand: 86 },
+                { skill: 'Machine Learning & AI', demand: 82 },
+                { skill: 'DevOps & CI/CD', demand: 78 }
+            ],
+            'E-Commerce': [
+                { skill: 'Digital Marketing Automation', demand: 91 },
+                { skill: 'Data-Driven Customer Insights', demand: 87 },
+                { skill: 'SEO & Content Optimization', demand: 84 },
+                { skill: 'E-Commerce Platform Management', demand: 79 },
+                { skill: 'Growth Strategy & Analytics', demand: 75 }
+            ],
+            'Finance Director': [
+                { skill: 'Financial Planning & Analysis', demand: 93 },
+                { skill: 'Regulatory Compliance', demand: 88 },
+                { skill: 'Quantitative Analysis Tools', demand: 83 },
+                { skill: 'Strategic Financial Leadership', demand: 80 },
+                { skill: 'Data Visualization (Tableau/PowerBI)', demand: 76 }
+            ]
+        };
+
+        function App() {
+            const [currentStep, setCurrentStep] = useState(-1); // -1: prequal, 0: job select, 1: temperament, 2: skills, 3: results
+            const [selectedJob, setSelectedJob] = useState('');
+            
+            // Pre-qualification data
+            const [preQualAnswers, setPreQualAnswers] = useState({});
+            const [showRejection, setShowRejection] = useState(false);
+            const [rejectionReason, setRejectionReason] = useState(null);
+            
+            // Temperament data
+            const [temperamentAnswers, setTemperamentAnswers] = useState({});
+            
+            // Skills data
+            const [openCategories, setOpenCategories] = useState({});
+            const [selectedTools, setSelectedTools] = useState({});
+            const [nonToolData, setNonToolData] = useState({});
+            
+            // Results
+            const [showResults, setShowResults] = useState(false);
+            const [results, setResults] = useState(null);
+            
+            // Modal state
+            const [showModal, setShowModal] = useState(false);
+            const [modalContent, setModalContent] = useState({ title: '', message: '' });
+
+            const handlePreQualAnswer = (category, value, qualifies) => {
+                setPreQualAnswers(prev => ({
+                    ...prev,
+                    [category]: { value, qualifies }
+                }));
+            };
+
+            const checkPreQualification = () => {
+                // Check if all questions are answered
+                const categories = ['location', 'japanese', 'business'];
+                const allAnswered = categories.every(cat => preQualAnswers[cat]);
+                
+                if (!allAnswered) {
+                    alert('Please answer all questions before continuing.');
+                    return;
+                }
+
+                // Check if all requirements are met
+                for (let category of categories) {
+                    if (!preQualAnswers[category].qualifies) {
+                        setRejectionReason(category);
+                        setShowRejection(true);
+                        return;
+                    }
+                }
+
+                // All requirements met - proceed to job selection
+                setCurrentStep(0);
+                window.scrollTo(0, 0);
+            };
+
+            const handleJobSelect = (job) => {
+                setSelectedJob(job);
+                setCurrentStep(1);
+            };
+
+            const handleTemperamentAnswer = (questionId, value, temperament) => {
+                setTemperamentAnswers(prev => ({
+                    ...prev,
+                    [questionId]: { value, temperament }
+                }));
+            };
+
+            const proceedToSkills = () => {
+                setCurrentStep(2);
+                window.scrollTo(0, 0);
+            };
+
+            const toggleCategory = (category) => {
+                setOpenCategories(prev => ({
+                    ...prev,
+                    [category]: !prev[category]
+                }));
+            };
+
+            const handleToolToggle = (category, tool) => {
+                const key = `${category}|${tool}`;
+                setSelectedTools(prev => ({
+                    ...prev,
+                    [key]: prev[key] ? null : { years: 0, confidence: 3 }
+                }));
+            };
+
+            const handleToolUpdate = (category, tool, field, value) => {
+                const key = `${category}|${tool}`;
+                setSelectedTools(prev => ({
+                    ...prev,
+                    [key]: {
+                        ...prev[key],
+                        [field]: parseFloat(value)
+                    }
+                }));
+            };
+
+            const handleNonToolUpdate = (category, fieldKey, value) => {
+                const key = `${category}|${fieldKey}`;
+                setNonToolData(prev => ({
+                    ...prev,
+                    [key]: parseFloat(value) || 0
+                }));
+            };
+
+            const calculateExperienceFactor = (years) => {
+                if (years <= 1) return 1;
+                if (years <= 3) return 2;
+                if (years <= 5) return 3;
+                if (years <= 8) return 4;
+                return 5;
+            };
+
+            const getScoreLabel = (score) => {
+                if (score <= 2.0) return { text: 'Experienced', class: 'experienced' };
+                if (score <= 3.0) return { text: 'Moderate', class: 'moderate' };
+                if (score <= 4.0) return { text: 'Highly Skilled', class: 'highly-skilled' };
+                return { text: 'Expert', class: 'expert' };
+            };
+
+            const calculateTemperamentScores = () => {
+                const temperaments = ['Leader', 'Reviewer', 'Operator', 'Consultant'];
+                const scores = {};
+
+                temperaments.forEach(temp => {
+                    let experienceScore = 0;
+                    let behavioralScore = 0;
+                    let ratingScore = 0;
+
+                    // Experience (30%)
+                    const expQuestion = temperamentQuestions.experience.find(q => q.temperament === temp);
+                    const expAnswer = temperamentAnswers[expQuestion.id];
+                    if (expAnswer) {
+                        experienceScore = calculateExperienceFactor(expAnswer.value);
+                    }
+
+                    // Behavioral (40%)
+                    let behavioralCount = 0;
+                    temperamentQuestions.behavioral.forEach(q => {
+                        const answer = temperamentAnswers[q.id];
+                        if (answer && answer.temperament === temp) {
+                            behavioralCount++;
+                        }
+                    });
+                    behavioralScore = (behavioralCount / temperamentQuestions.behavioral.length) * 5;
+
+                    // Rating (30%)
+                    const ratingQuestions = temperamentQuestions.rating.filter(q => q.temperament === temp);
+                    let ratingSum = 0;
+                    let ratingCount = 0;
+                    ratingQuestions.forEach(q => {
+                        const answer = temperamentAnswers[q.id];
+                        if (answer) {
+                            ratingSum += answer.value;
+                            ratingCount++;
+                        }
+                    });
+                    ratingScore = ratingCount > 0 ? ratingSum / ratingCount : 0;
+
+                    // Calculate final score
+                    scores[temp] = (experienceScore * 0.3) + (behavioralScore * 0.4) + (ratingScore * 0.3);
+                });
+
+                return scores;
+            };
+
+            const calculateResults = () => {
+                const categoryScores = {};
+                const toolDetails = [];
+
+                if (!selectedJob) return;
+
+                const categories = jobData[selectedJob];
+
+                Object.keys(categories).forEach(category => {
+                    const categoryData = categories[category];
+
+                    if (categoryData.hasTools) {
+                        const categoryTools = categoryData.tools;
+                        const selectedInCategory = [];
+
+                        categoryTools.forEach(tool => {
+                            const key = `${category}|${tool}`;
+                            if (selectedTools[key]) {
+                                selectedInCategory.push({
+                                    tool,
+                                    ...selectedTools[key]
+                                });
+                                toolDetails.push({
+                                    category,
+                                    tool,
+                                    years: selectedTools[key].years,
+                                    confidence: selectedTools[key].confidence
+                                });
+                            }
+                        });
+
+                        if (selectedInCategory.length > 0) {
+                            const avgConfidence = selectedInCategory.reduce((sum, t) => sum + t.confidence, 0) / selectedInCategory.length;
+                            const avgExperienceFactor = selectedInCategory.reduce((sum, t) => sum + calculateExperienceFactor(t.years), 0) / selectedInCategory.length;
+                            const score = (avgConfidence * 0.6) + (avgExperienceFactor * 0.4);
+                            categoryScores[category] = score;
+                        }
+                    } else {
+                        const fields = categoryData.fields;
+                        const values = [];
+
+                        fields.forEach(field => {
+                            const key = `${category}|${field.key}`;
+                            if (nonToolData[key] && nonToolData[key] > 0) {
+                                const expFactor = calculateExperienceFactor(nonToolData[key]);
+                                values.push(expFactor);
+                            }
+                        });
+
+                        if (values.length > 0) {
+                            const avgScore = values.reduce((sum, v) => sum + v, 0) / values.length;
+                            categoryScores[category] = avgScore;
+                        }
+                    }
+                });
+
+                const temperamentScores = calculateTemperamentScores();
+
+                setResults({
+                    job: selectedJob,
+                    temperamentScores,
+                    categoryScores,
+                    toolDetails
+                });
+                setShowResults(true);
+                setCurrentStep(3);
+                window.scrollTo(0, 0);
+            };
+
+            const handleStartOver = () => {
+                setCurrentStep(-1);
+                setSelectedJob('');
+                setPreQualAnswers({});
+                setShowRejection(false);
+                setRejectionReason(null);
+                setTemperamentAnswers({});
+                setOpenCategories({});
+                setSelectedTools({});
+                setNonToolData({});
+                setShowResults(false);
+                setResults(null);
+                window.scrollTo(0, 0);
+            };
+
+            const handleJobInterest = (jobTitle) => {
+                setModalContent({
+                    title: 'Interest Confirmed!',
+                    message: `Thank you for expressing interest in the ${jobTitle} position. Our recruitment team will review your profile and contact you within 2-3 business days.`
+                });
+                setShowModal(true);
+            };
+
+            const handleCourseClick = (courseTitle) => {
+                setModalContent({
+                    title: 'Redirecting to Udemy',
+                    message: `You're being directed to the ${courseTitle} course. This course will help strengthen your profile for high-demand positions in Tokyo.`
+                });
+                setShowModal(true);
+            };
+
+            const handleScheduleInterview = () => {
+                setModalContent({
+                    title: 'Interview Request Received!',
+                    message: 'Thank you for your interest in scheduling an interview. Our recruitment team will contact you within 1-2 business days to coordinate a convenient time. Please check your email for further details.'
+                });
+                setShowModal(true);
+            };
+
+            // Pre-Qualification Step
+            if (currentStep === -1) {
+                if (showRejection && rejectionReason) {
+                    const rejection = rejectionMessages[rejectionReason];
+                    return (
+                        <div className="container">
+                            <div className="header">
+                                <h1>Consultant Assessment</h1>
+                            </div>
+
+                            <div className="card">
+                                <div className="rejection-message">
+                                    <h3>{rejection.title}</h3>
+                                    <p>{rejection.message}</p>
+                                    
+                                    <div className="rejection-resources">
+                                        <h4>Resources to Help You:</h4>
+                                        <ul>
+                                            {rejection.resources.map((resource, idx) => (
+                                                <li key={idx}>{resource}</li>
+                                            ))}
+                                        </ul>
+                                    </div>
+                                    
+                                    <p style={{ marginTop: '1.5rem', fontWeight: '600' }}>{rejection.cta}</p>
+                                </div>
+                            </div>
+                        </div>
+                    );
+                }
+
+                return (
+                    <div className="container">
+                        <div className="header">
+                            <h1>Qualification Requirements</h1>
+                            <p>Please answer these questions to ensure we can best serve you</p>
+                        </div>
+
+                        <div className="card prequalification-page">
+                            {/* Location Question */}
+                            <div className="requirement-card">
+                                <h4>{preQualQuestions.location.question}</h4>
+                                <div className="requirement-options">
+                                    {preQualQuestions.location.options.map((option, idx) => (
+                                        <div 
+                                            key={idx}
+                                            className={`requirement-option ${preQualAnswers.location?.value === option.value ? 'selected' : ''}`}
+                                            onClick={() => handlePreQualAnswer('location', option.value, option.qualifies)}
+                                        >
+                                            <input
+                                                type="radio"
+                                                name="location"
+                                                checked={preQualAnswers.location?.value === option.value}
+                                                onChange={() => handlePreQualAnswer('location', option.value, option.qualifies)}
+                                            />
+                                            <label>{option.text}</label>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+
+                            {/* Japanese Level Question */}
+                            <div className="requirement-card">
+                                <h4>{preQualQuestions.japanese.question}</h4>
+                                <div className="requirement-options">
+                                    {preQualQuestions.japanese.options.map((option, idx) => (
+                                        <div 
+                                            key={idx}
+                                            className={`requirement-option ${preQualAnswers.japanese?.value === option.value ? 'selected' : ''}`}
+                                            onClick={() => handlePreQualAnswer('japanese', option.value, option.qualifies)}
+                                        >
+                                            <input
+                                                type="radio"
+                                                name="japanese"
+                                                checked={preQualAnswers.japanese?.value === option.value}
+                                                onChange={() => handlePreQualAnswer('japanese', option.value, option.qualifies)}
+                                            />
+                                            <label>{option.text}</label>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+
+                            {/* Business Japanese Question */}
+                            <div className="requirement-card">
+                                <h4>{preQualQuestions.business.question}</h4>
+                                <div className="requirement-options">
+                                    {preQualQuestions.business.options.map((option, idx) => (
+                                        <div 
+                                            key={idx}
+                                            className={`requirement-option ${preQualAnswers.business?.value === option.value ? 'selected' : ''}`}
+                                            onClick={() => handlePreQualAnswer('business', option.value, option.qualifies)}
+                                        >
+                                            <input
+                                                type="radio"
+                                                name="business"
+                                                checked={preQualAnswers.business?.value === option.value}
+                                                onChange={() => handlePreQualAnswer('business', option.value, option.qualifies)}
+                                            />
+                                            <label>{option.text}</label>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+
+                            <button className="continue-btn" onClick={checkPreQualification}>
+                                Continue to Assessment
+                            </button>
+                        </div>
+                    </div>
+                );
+            }
+
+            // Job Selection Step
+            if (currentStep === 0) {
+                return (
+                    <div className="container">
+                        <div className="header">
+                            <h1>Consultant Skills Assessment</h1>
+                            <p>Help us understand your expertise and experience</p>
+                        </div>
+
+                        <div className="card">
+                            <div className="form-group">
+                                <label>Select Your Primary Job Sector</label>
+                                <select 
+                                    value={selectedJob} 
+                                    onChange={(e) => handleJobSelect(e.target.value)}
+                                >
+                                    <option value="">-- Choose a sector --</option>
+                                    <option value="IT">Information Technology</option>
+                                    <option value="E-Commerce">E-Commerce</option>
+                                    <option value="Finance Director">Finance Director</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                );
+            }
+
+            // Temperament Assessment Step
+            if (currentStep === 1) {
+                return (
+                    <div className="container">
+                        <div className="header">
+                            <h1>Work Style Assessment</h1>
+                            <p>Tell us about your professional approach and preferences</p>
+                        </div>
+
+                        <div className="progress-indicator">
+                            <div className="progress-dot completed"></div>
+                            <div className="progress-dot active"></div>
+                            <div className="progress-dot"></div>
+                            <div className="progress-dot"></div>
+                        </div>
+
+                        <div className="card">
+                            {/* Experience Questions */}
+                            <div className="temperament-section">
+                                <h3>Professional Experience</h3>
+                                {temperamentQuestions.experience.map(q => (
+                                    <div key={q.id} className="question-card">
+                                        <div className="question-text">{q.text}</div>
+                                        <div className="year-input-question">
+                                            <input
+                                                type="number"
+                                                min="0"
+                                                step="0.5"
+                                                placeholder="Enter years"
+                                                value={temperamentAnswers[q.id]?.value || ''}
+                                                onChange={(e) => handleTemperamentAnswer(q.id, parseFloat(e.target.value) || 0, q.temperament)}
+                                            />
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+
+                            {/* Behavioral Questions */}
+                            <div className="temperament-section">
+                                <h3>Work Approach</h3>
+                                {temperamentQuestions.behavioral.map(q => (
+                                    <div key={q.id} className="question-card">
+                                        <div className="question-text">{q.text}</div>
+                                        <div className="radio-group">
+                                            {q.options.map((option, idx) => (
+                                                <div 
+                                                    key={idx} 
+                                                    className={`radio-option ${temperamentAnswers[q.id]?.value === idx ? 'selected' : ''}`}
+                                                    onClick={() => handleTemperamentAnswer(q.id, idx, option.temperament)}
+                                                >
+                                                    <input
+                                                        type="radio"
+                                                        name={q.id}
+                                                        checked={temperamentAnswers[q.id]?.value === idx}
+                                                        onChange={() => handleTemperamentAnswer(q.id, idx, option.temperament)}
+                                                    />
+                                                    <label>{option.text}</label>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+
+                            {/* Rating Questions */}
+                            <div className="temperament-section">
+                                <h3>Self-Assessment</h3>
+                                <p style={{ color: 'var(--text-light)', marginBottom: '1.5rem' }}>
+                                    Rate how much you agree with each statement (1 = Strongly Disagree, 5 = Strongly Agree)
+                                </p>
+                                {temperamentQuestions.rating.map(q => (
+                                    <div key={q.id} className="question-card">
+                                        <div className="question-text">{q.text}</div>
+                                        <div className="scale-group">
+                                            {[1, 2, 3, 4, 5].map(num => (
+                                                <div
+                                                    key={num}
+                                                    className={`scale-option ${temperamentAnswers[q.id]?.value === num ? 'selected' : ''}`}
+                                                    onClick={() => handleTemperamentAnswer(q.id, num, q.temperament)}
+                                                >
+                                                    <input
+                                                        type="radio"
+                                                        name={q.id}
+                                                        checked={temperamentAnswers[q.id]?.value === num}
+                                                        onChange={() => handleTemperamentAnswer(q.id, num, q.temperament)}
+                                                    />
+                                                    <div className="scale-number">{num}</div>
+                                                    <div className="scale-label">
+                                                        {num === 1 ? 'Disagree' : num === 3 ? 'Neutral' : num === 5 ? 'Agree' : ''}
+                                                    </div>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+
+                            <button className="submit-btn" onClick={proceedToSkills}>
+                                Continue to Skills Assessment
+                            </button>
+                        </div>
+                    </div>
+                );
+            }
+
+            // Skills Assessment Step
+            if (currentStep === 2) {
+                return (
+                    <div className="container">
+                        <div className="header">
+                            <h1>Technical Skills Assessment</h1>
+                            <p>Share your tool expertise and experience</p>
+                        </div>
+
+                        <div className="progress-indicator">
+                            <div className="progress-dot completed"></div>
+                            <div className="progress-dot completed"></div>
+                            <div className="progress-dot active"></div>
+                            <div className="progress-dot"></div>
+                        </div>
+
+                        <div className="card">
+                            <div className="category-section">
+                                {Object.keys(jobData[selectedJob]).map(category => {
+                                    const categoryData = jobData[selectedJob][category];
+                                    const isOpen = openCategories[category];
+
+                                    return (
+                                        <div key={category} style={{ marginBottom: '1.5rem' }}>
+                                            <div 
+                                                className="category-header"
+                                                onClick={() => toggleCategory(category)}
+                                            >
+                                                <h3>{category}</h3>
+                                                <span className={`chevron ${isOpen ? 'open' : ''}`}>▼</span>
+                                            </div>
+
+                                            {isOpen && (
+                                                <div className="category-content">
+                                                    {categoryData.hasTools ? (
+                                                        categoryData.tools.map(tool => {
+                                                            const key = `${category}|${tool}`;
+                                                            const isSelected = selectedTools[key];
+
+                                                            return (
+                                                                <div key={tool} className="tool-item">
+                                                                    <div className="tool-checkbox">
+                                                                        <input
+                                                                            type="checkbox"
+                                                                            id={key}
+                                                                            checked={!!isSelected}
+                                                                            onChange={() => handleToolToggle(category, tool)}
+                                                                        />
+                                                                        <label htmlFor={key}>{tool}</label>
+                                                                    </div>
+
+                                                                    {isSelected && (
+                                                                        <div className="tool-inputs">
+                                                                            <div className="input-group">
+                                                                                <label>Years of Experience</label>
+                                                                                <input
+                                                                                    type="number"
+                                                                                    min="0"
+                                                                                    step="0.5"
+                                                                                    value={isSelected.years}
+                                                                                    onChange={(e) => handleToolUpdate(category, tool, 'years', e.target.value)}
+                                                                                />
+                                                                            </div>
+
+                                                                            <div className="confidence-slider">
+                                                                                <label>Confidence Level</label>
+                                                                                <div className="slider-container">
+                                                                                    <input
+                                                                                        type="range"
+                                                                                        min="1"
+                                                                                        max="5"
+                                                                                        step="1"
+                                                                                        value={isSelected.confidence}
+                                                                                        onChange={(e) => handleToolUpdate(category, tool, 'confidence', e.target.value)}
+                                                                                    />
+                                                                                    <span className="slider-value">{isSelected.confidence}</span>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    )}
+                                                                </div>
+                                                            );
+                                                        })
+                                                    ) : (
+                                                        <div className="non-tool-section">
+                                                            <h4>Experience Details</h4>
+                                                            {categoryData.fields.map(field => {
+                                                                const key = `${category}|${field.key}`;
+                                                                return (
+                                                                    <div key={field.key} className="input-group" style={{ marginBottom: '1rem' }}>
+                                                                        <label>{field.name}</label>
+                                                                        <input
+                                                                            type="number"
+                                                                            min="0"
+                                                                            step="0.5"
+                                                                            value={nonToolData[key] || ''}
+                                                                            onChange={(e) => handleNonToolUpdate(category, field.key, e.target.value)}
+                                                                            placeholder="Enter years or count"
+                                                                        />
+                                                                    </div>
+                                                                );
+                                                            })}
+                                                        </div>
+                                                    )}
+                                                </div>
+                                            )}
+                                        </div>
+                                    );
+                                })}
+
+                                <button className="submit-btn" onClick={calculateResults}>
+                                    Generate Assessment Results
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                );
+            }
+
+            // Results Step
+            if (currentStep === 3 && results) {
+                const skillsData = tokyoSkills[selectedJob];
+                
+                return (
+                    <div className="container">
+                        <div className="results-header">
+                            <h2>Assessment Complete</h2>
+                            <p>Role: {results.job}</p>
+                        </div>
+
+                        {/* Temperament Scores */}
+                        <div className="card">
+                            <h3 style={{ fontFamily: 'Crimson Pro, serif', fontSize: '1.8rem', color: 'var(--primary)', marginBottom: '1.5rem' }}>
+                                Work Style Profile
+                            </h3>
+                            <div className="temperament-scores">
+                                {Object.entries(results.temperamentScores).map(([temp, score]) => (
+                                    <div key={temp} className="temperament-card">
+                                        <h4>{temp}</h4>
+                                        <div className="temperament-score">{score.toFixed(1)}</div>
+                                        <div className="temperament-description">
+                                            {temp === 'Leader' && 'Strategic vision and team guidance'}
+                                            {temp === 'Reviewer' && 'Quality assurance and compliance'}
+                                            {temp === 'Operator' && 'Hands-on execution and efficiency'}
+                                            {temp === 'Consultant' && 'Advisory and process improvement'}
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+
+                        {/* Skill Scores */}
+                        <div className="card">
+                            <div className="results-section">
+                                <h3>Technical Proficiency Scores</h3>
+                                <div className="score-grid">
+                                    {Object.entries(results.categoryScores).map(([category, score]) => {
+                                        const label = getScoreLabel(score);
+                                        return (
+                                            <div key={category} className="score-card">
+                                                <h4>{category}</h4>
+                                                <div className="score-display">
+                                                    <span className="score-number">{score.toFixed(1)}</span>
+                                                    <span className={`score-label ${label.class}`}>{label.text}</span>
+                                                </div>
+                                            </div>
+                                        );
+                                    })}
+                                </div>
+                            </div>
+
+                            {results.toolDetails.length > 0 && (
+                                <div className="results-section">
+                                    <h3>Tool Proficiencies</h3>
+                                    <div className="tools-list">
+                                        {results.toolDetails.map((tool, idx) => (
+                                            <div key={idx} className="tool-result">
+                                                <div>
+                                                    <div className="tool-result-name">{tool.tool}</div>
+                                                    <div style={{ fontSize: '0.85rem', color: 'var(--text-light)', marginTop: '0.25rem' }}>
+                                                        {tool.category}
+                                                    </div>
+                                                </div>
+                                                <div className="tool-result-details">
+                                                    <div className="tool-result-detail">
+                                                        <span className="tool-result-detail-label">Years</span>
+                                                        <span className="tool-result-detail-value">{tool.years}</span>
+                                                    </div>
+                                                    <div className="tool-result-detail">
+                                                        <span className="tool-result-detail-label">Confidence</span>
+                                                        <span className="tool-result-detail-value">{tool.confidence}/5</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+                            )}
+                        </div>
+
+                        {/* Career Hub */}
+                        <div className="career-hub">
+                            <div className="profile-confirmation">
+                                <div className="modal-icon">🎉</div>
+                                <h3>Your Profile is Live!</h3>
+                                <p>You're now visible to 247 clients actively seeking professionals with your skills in Tokyo</p>
+                            </div>
+
+                            {/* Job Opportunities */}
+                            <div className="hub-section">
+                                <h3>Recommended Opportunities</h3>
+                                <div className="job-grid">
+                                    {jobPostings.map((job, idx) => (
+                                        <div key={idx} className="job-card">
+                                            <div className="job-match">Match: {job.match}%</div>
+                                            <div className="job-title">{job.title}</div>
+                                            <div className="job-company">{job.company}</div>
+                                            <div className="job-salary">{job.salary}</div>
+                                            <button 
+                                                className="job-btn"
+                                                onClick={() => handleJobInterest(job.title)}
+                                            >
+                                                Express Interest
+                                            </button>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+
+                            {/* Tokyo Skills Demand */}
+                            <div className="hub-section">
+                                <h3>Most In-Demand Skills in Tokyo</h3>
+                                <div className="skills-chart">
+                                    {skillsData.map((item, idx) => (
+                                        <div key={idx} className="skill-bar-item">
+                                            <div className="skill-bar-header">
+                                                <span className="skill-bar-name">{item.skill}</span>
+                                                <span className="skill-bar-percentage">{item.demand}%</span>
+                                            </div>
+                                            <div className="skill-bar-track">
+                                                <div 
+                                                    className="skill-bar-fill" 
+                                                    style={{ width: `${item.demand}%` }}
+                                                ></div>
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+
+                            {/* Course Recommendations */}
+                            <div className="hub-section">
+                                <h3>Strengthen Your Profile</h3>
+                                <p style={{ color: 'var(--text-light)', marginBottom: '1.5rem' }}>
+                                    Based on Tokyo's job market, consider these certifications:
+                                </p>
+                                <div className="courses-grid">
+                                    {selectedJob === 'IT' && (
+                                        <>
+                                            <div className="course-card">
+                                                <div className="course-badge">Udemy</div>
+                                                <div className="course-title">AWS Certified Solutions Architect</div>
+                                                <div className="course-duration">16 hours • Professional Certificate</div>
+                                                <button 
+                                                    className="course-btn"
+                                                    onClick={() => handleCourseClick('AWS Certified Solutions Architect')}
+                                                >
+                                                    View Course →
+                                                </button>
+                                            </div>
+                                            <div className="course-card">
+                                                <div className="course-badge">Udemy</div>
+                                                <div className="course-title">Advanced Python for Data Science</div>
+                                                <div className="course-duration">12 hours • Professional Certificate</div>
+                                                <button 
+                                                    className="course-btn"
+                                                    onClick={() => handleCourseClick('Advanced Python for Data Science')}
+                                                >
+                                                    View Course →
+                                                </button>
+                                            </div>
+                                            <div className="course-card">
+                                                <div className="course-badge">Udemy</div>
+                                                <div className="course-title">Machine Learning A-Z™: AI & Python</div>
+                                                <div className="course-duration">44 hours • Professional Certificate</div>
+                                                <button 
+                                                    className="course-btn"
+                                                    onClick={() => handleCourseClick('Machine Learning A-Z™')}
+                                                >
+                                                    View Course →
+                                                </button>
+                                            </div>
+                                        </>
+                                    )}
+                                    {selectedJob === 'E-Commerce' && (
+                                        <>
+                                            <div className="course-card">
+                                                <div className="course-badge">Udemy</div>
+                                                <div className="course-title">Digital Marketing Masterclass</div>
+                                                <div className="course-duration">23 hours • Professional Certificate</div>
+                                                <button 
+                                                    className="course-btn"
+                                                    onClick={() => handleCourseClick('Digital Marketing Masterclass')}
+                                                >
+                                                    View Course →
+                                                </button>
+                                            </div>
+                                            <div className="course-card">
+                                                <div className="course-badge">Udemy</div>
+                                                <div className="course-title">Google Ads & SEO Mastery</div>
+                                                <div className="course-duration">8 hours • Professional Certificate</div>
+                                                <button 
+                                                    className="course-btn"
+                                                    onClick={() => handleCourseClick('Google Ads & SEO Mastery')}
+                                                >
+                                                    View Course →
+                                                </button>
+                                            </div>
+                                            <div className="course-card">
+                                                <div className="course-badge">Udemy</div>
+                                                <div className="course-title">E-Commerce Growth Strategy</div>
+                                                <div className="course-duration">10 hours • Professional Certificate</div>
+                                                <button 
+                                                    className="course-btn"
+                                                    onClick={() => handleCourseClick('E-Commerce Growth Strategy')}
+                                                >
+                                                    View Course →
+                                                </button>
+                                            </div>
+                                        </>
+                                    )}
+                                    {selectedJob === 'Finance Director' && (
+                                        <>
+                                            <div className="course-card">
+                                                <div className="course-badge">Udemy</div>
+                                                <div className="course-title">Financial Modeling & Valuation</div>
+                                                <div className="course-duration">15 hours • Professional Certificate</div>
+                                                <button 
+                                                    className="course-btn"
+                                                    onClick={() => handleCourseClick('Financial Modeling & Valuation')}
+                                                >
+                                                    View Course →
+                                                </button>
+                                            </div>
+                                            <div className="course-card">
+                                                <div className="course-badge">Udemy</div>
+                                                <div className="course-title">Strategic Financial Leadership</div>
+                                                <div className="course-duration">18 hours • Professional Certificate</div>
+                                                <button 
+                                                    className="course-btn"
+                                                    onClick={() => handleCourseClick('Strategic Financial Leadership')}
+                                                >
+                                                    View Course →
+                                                </button>
+                                            </div>
+                                            <div className="course-card">
+                                                <div className="course-badge">Udemy</div>
+                                                <div className="course-title">Data Visualization with Tableau</div>
+                                                <div className="course-duration">9 hours • Professional Certificate</div>
+                                                <button 
+                                                    className="course-btn"
+                                                    onClick={() => handleCourseClick('Data Visualization with Tableau')}
+                                                >
+                                                    View Course →
+                                                </button>
+                                            </div>
+                                        </>
+                                    )}
+                                </div>
+                            </div>
+
+                            <button className="schedule-interview-btn" onClick={handleScheduleInterview}>
+                                📅 Schedule Interview with Our Team
+                            </button>
+
+                            <button className="back-btn" onClick={handleStartOver}>Start New Assessment</button>
+                        </div>
+
+                        {/* Success Modal */}
+                        {showModal && (
+                            <div className="modal-overlay" onClick={() => setShowModal(false)}>
+                                <div className="modal" onClick={(e) => e.stopPropagation()}>
+                                    <div className="modal-icon">✅</div>
+                                    <h3>{modalContent.title}</h3>
+                                    <p>{modalContent.message}</p>
+                                    <button className="modal-btn" onClick={() => setShowModal(false)}>
+                                        Got It
+                                    </button>
+                                </div>
+                            </div>
+                        )}
+                    </div>
+                );
+            }
+
+            return null;
+        }
+
+        ReactDOM.render(<App />, document.getElementById('root'));
+    </script>
+</body>
+</html>
+
+        // Data structure for all roles and their categories
+        const jobData = {
+            'IT': {
+                'Programming Languages': {
+                    hasTools: true,
+                    tools: ['Python', 'R', 'C++', 'Java', 'SQL', 'JavaScript', 'C#', 'Go', 'Ruby', 'PHP']
+                },
+                'Cloud Engineering': {
+                    hasTools: true,
+                    tools: ['AWS', 'Google Cloud Platform (GCP)', 'Microsoft Azure', 'Snowflake', 'IBM Cloud', 'Oracle Cloud']
+                },
+                'Database Administration': {
+                    hasTools: true,
+                    tools: ['Oracle Database', 'Teradata', 'Redgate', 'MySQL', 'PostgreSQL', 'MongoDB', 'Microsoft SQL Server']
+                },
+                'ETL Tools': {
+                    hasTools: true,
+                    tools: ['Informatica', 'IBM WebSphere', 'Talend', 'Apache NiFi', 'Microsoft SSIS', 'Pentaho', 'AWS Glue']
+                }
+            },
+            'E-Commerce': {
+                'E-Commerce Platforms': {
+                    hasTools: true,
+                    tools: ['Shopify', 'Magento/Adobe Commerce', 'WooCommerce', 'BigCommerce', 'Salesforce Commerce Cloud', 'SAP Commerce Cloud']
+                },
+                'SEO Tools': {
+                    hasTools: true,
+                    tools: ['SEMrush', 'Ahrefs', 'Moz Pro', 'Google Search Console', 'Screaming Frog', 'Yoast SEO']
+                },
+                'Sales Forecasting': {
+                    hasTools: true,
+                    tools: ['Salesforce', 'HubSpot', 'Zoho CRM', 'Oracle NetSuite', 'Microsoft Dynamics 365', 'Tableau', 'Power BI']
+                },
+                'Customer Segmentation': {
+                    hasTools: true,
+                    tools: ['Segment', 'Google Analytics 4', 'Adobe Analytics', 'Mixpanel', 'Amplitude', 'Heap']
+                },
+                'Content Optimization': {
+                    hasTools: true,
+                    tools: ['Optimizely', 'VWO (Visual Website Optimizer)', 'Google Optimize', 'Unbounce', 'Contentful', 'WordPress']
+                },
+                'Customer Service Tools': {
+                    hasTools: true,
+                    tools: ['Zendesk', 'Intercom', 'Freshdesk', 'Salesforce Service Cloud', 'LiveChat', 'Gorgias']
+                },
+                'Digital Marketing Software': {
+                    hasTools: true,
+                    tools: ['Google Ads', 'Facebook Ads Manager', 'HubSpot Marketing Hub', 'Mailchimp', 'Klaviyo', 'Hootsuite']
+                },
+                'Data Analysis': {
+                    hasTools: true,
+                    tools: ['Google Analytics', 'Adobe Analytics', 'Tableau', 'Power BI', 'Looker', 'SQL']
+                },
+                'Customer Insights': {
+                    hasTools: false,
+                    fields: [
+                        { name: 'Years analyzing customer behavior', key: 'customerBehavior' },
+                        { name: 'Years in customer research roles', key: 'customerResearch' }
+                    ]
+                },
+                'Financial Acumen': {
+                    hasTools: false,
+                    fields: [
+                        { name: 'Years managing P&L', key: 'plManagement' },
+                        { name: 'Years in budget management', key: 'budgetManagement' }
+                    ]
+                },
+                'Brand Management': {
+                    hasTools: false,
+                    fields: [
+                        { name: 'Years managing brand strategy', key: 'brandStrategy' },
+                        { name: 'Number of brand launches/repositions', key: 'brandLaunches' }
+                    ]
+                },
+                'User Experience Awareness': {
+                    hasTools: false,
+                    fields: [
+                        { name: 'Years collaborating with UX teams', key: 'uxCollaboration' },
+                        { name: 'Years in UX-focused roles', key: 'uxRoles' }
+                    ]
+                },
+                'Growth Strategy': {
+                    hasTools: false,
+                    fields: [
+                        { name: 'Years in growth/strategy roles', key: 'growthRoles' },
+                        { name: 'Number of growth initiatives led', key: 'growthInitiatives' }
+                    ]
+                }
+            },
+            'Finance Director': {
+                'Financial Planning & Analysis': {
+                    hasTools: true,
+                    tools: ['Adaptive Insights (Workday)', 'Anaplan', 'Prophix', 'Host Analytics', 'Board International', 'Excel (Advanced Financial Modeling)']
+                },
+                'Accounting': {
+                    hasTools: true,
+                    tools: ['SAP ERP', 'Oracle Financials', 'NetSuite', 'QuickBooks Enterprise', 'Sage Intacct', 'Microsoft Dynamics 365 Finance']
+                },
+                'Financial Reporting': {
+                    hasTools: true,
+                    tools: ['SAP BusinessObjects', 'Oracle Hyperion', 'IBM Cognos', 'Tableau', 'Power BI', 'BlackLine']
+                },
+                'Budgeting & Forecasting': {
+                    hasTools: true,
+                    tools: ['Adaptive Insights', 'Planful', 'Vena Solutions', 'Jedox', 'Prophix', 'Board International']
+                },
+                'Regulatory Reporting': {
+                    hasTools: true,
+                    tools: ['Workiva', 'ONESOURCE', 'Longview Tax', 'Trintech Cadency', 'Wolters Kluwer CCH Tagetik']
+                },
+                'Quantitative Financial Analysis': {
+                    hasTools: true,
+                    tools: ['Bloomberg Terminal', 'FactSet', 'Capital IQ', 'Refinitiv Eikon', 'MATLAB', 'Python (pandas, numpy)', 'R']
+                },
+                'Predictive Analysis': {
+                    hasTools: true,
+                    tools: ['Tableau', 'Power BI', 'Alteryx', 'SAS', 'SPSS', 'Python (scikit-learn, statsmodels)']
+                },
+                'Process Improvement': {
+                    hasTools: false,
+                    fields: [
+                        { name: 'Years of experience leading process improvement', key: 'processImprovement' },
+                        { name: 'Number of processes redesigned/optimized', key: 'processesOptimized' }
+                    ]
+                },
+                'Team Leadership': {
+                    hasTools: false,
+                    fields: [
+                        { name: 'Years in managerial roles', key: 'managerialYears' },
+                        { name: 'Number of direct reports managed', key: 'directReports' },
+                        { name: 'Team size managed', key: 'teamSize' }
+                    ]
+                },
+                'Stakeholder Management': {
+                    hasTools: false,
+                    fields: [
+                        { name: 'Years managing C-suite relationships', key: 'csuiteYears' },
+                        { name: 'Years managing board/investor relations', key: 'boardYears' }
+                    ]
+                }
+            }
+        };
+
+        function App() {
+            const [selectedJob, setSelectedJob] = useState('');
+            const [openCategories, setOpenCategories] = useState({});
+            const [selectedTools, setSelectedTools] = useState({});
+            const [nonToolData, setNonToolData] = useState({});
+            const [showResults, setShowResults] = useState(false);
+            const [results, setResults] = useState(null);
+
+            const toggleCategory = (category) => {
+                setOpenCategories(prev => ({
+                    ...prev,
+                    [category]: !prev[category]
+                }));
+            };
+
+            const handleToolToggle = (category, tool) => {
+                const key = `${category}|${tool}`;
+                setSelectedTools(prev => ({
+                    ...prev,
+                    [key]: prev[key] ? null : { years: 0, confidence: 3 }
+                }));
+            };
+
+            const handleToolUpdate = (category, tool, field, value) => {
+                const key = `${category}|${tool}`;
+                setSelectedTools(prev => ({
+                    ...prev,
+                    [key]: {
+                        ...prev[key],
+                        [field]: parseFloat(value)
+                    }
+                }));
+            };
+
+            const handleNonToolUpdate = (category, fieldKey, value) => {
+                const key = `${category}|${fieldKey}`;
+                setNonToolData(prev => ({
+                    ...prev,
+                    [key]: parseFloat(value) || 0
+                }));
+            };
+
+            const calculateExperienceFactor = (years) => {
+                if (years <= 1) return 1;
+                if (years <= 3) return 2;
+                if (years <= 5) return 3;
+                if (years <= 8) return 4;
+                return 5;
+            };
+
+            const getScoreLabel = (score) => {
+                if (score <= 2.0) return { text: 'Experienced', class: 'experienced' };
+                if (score <= 3.0) return { text: 'Moderate', class: 'moderate' };
+                if (score <= 4.0) return { text: 'Highly Skilled', class: 'highly-skilled' };
+                return { text: 'Expert', class: 'expert' };
+            };
+
+            const calculateResults = () => {
+                const categoryScores = {};
+                const toolDetails = [];
+
+                if (!selectedJob) return;
+
+                const categories = jobData[selectedJob];
+
+                Object.keys(categories).forEach(category => {
+                    const categoryData = categories[category];
+
+                    if (categoryData.hasTools) {
+                        // Calculate score from tools
+                        const categoryTools = categoryData.tools;
+                        const selectedInCategory = [];
+
+                        categoryTools.forEach(tool => {
+                            const key = `${category}|${tool}`;
+                            if (selectedTools[key]) {
+                                selectedInCategory.push({
+                                    tool,
+                                    ...selectedTools[key]
+                                });
+                                toolDetails.push({
+                                    category,
+                                    tool,
+                                    years: selectedTools[key].years,
+                                    confidence: selectedTools[key].confidence
+                                });
+                            }
+                        });
+
+                        if (selectedInCategory.length > 0) {
+                            const avgConfidence = selectedInCategory.reduce((sum, t) => sum + t.confidence, 0) / selectedInCategory.length;
+                            const avgExperienceFactor = selectedInCategory.reduce((sum, t) => sum + calculateExperienceFactor(t.years), 0) / selectedInCategory.length;
+                            const score = (avgConfidence * 0.6) + (avgExperienceFactor * 0.4);
+                            categoryScores[category] = score;
+                        }
+                    } else {
+                        // Calculate score from non-tool fields
+                        const fields = categoryData.fields;
+                        const values = [];
+
+                        fields.forEach(field => {
+                            const key = `${category}|${field.key}`;
+                            if (nonToolData[key] && nonToolData[key] > 0) {
+                                // For non-tool fields, we treat the input as years or count
+                                // Convert to experience factor (1-5 scale)
+                                const expFactor = calculateExperienceFactor(nonToolData[key]);
+                                values.push(expFactor);
+                            }
+                        });
+
+                        if (values.length > 0) {
+                            const avgScore = values.reduce((sum, v) => sum + v, 0) / values.length;
+                            categoryScores[category] = avgScore;
+                        }
+                    }
+                });
+
+                setResults({
+                    job: selectedJob,
+                    categoryScores,
+                    toolDetails
+                });
+                setShowResults(true);
+            };
+
+            const handleStartOver = () => {
+                setSelectedJob('');
+                setOpenCategories({});
+                setSelectedTools({});
+                setNonToolData({});
+                setShowResults(false);
+                setResults(null);
+            };
+
+            if (showResults && results) {
+                return (
+                    <div className="container">
+                        <div className="results-header">
+                            <h2>Skills Assessment Results</h2>
+                            <p>Role: {results.job}</p>
+                        </div>
+
+                        <div className="card">
+                            <div className="results-section">
+                                <h3>Category Scores</h3>
+                                <div className="score-grid">
+                                    {Object.entries(results.categoryScores).map(([category, score]) => {
+                                        const label = getScoreLabel(score);
+                                        return (
+                                            <div key={category} className="score-card">
+                                                <h4>{category}</h4>
+                                                <div className="score-display">
+                                                    <span className="score-number">{score.toFixed(1)}</span>
+                                                    <span className={`score-label ${label.class}`}>{label.text}</span>
+                                                </div>
+                                            </div>
+                                        );
+                                    })}
+                                </div>
+                            </div>
+
+                            {results.toolDetails.length > 0 && (
+                                <div className="results-section">
+                                    <h3>Tool Proficiencies</h3>
+                                    <div className="tools-list">
+                                        {results.toolDetails.map((tool, idx) => (
+                                            <div key={idx} className="tool-result">
+                                                <div>
+                                                    <div className="tool-result-name">{tool.tool}</div>
+                                                    <div style={{ fontSize: '0.85rem', color: 'var(--text-light)', marginTop: '0.25rem' }}>
+                                                        {tool.category}
+                                                    </div>
+                                                </div>
+                                                <div className="tool-result-details">
+                                                    <div className="tool-result-detail">
+                                                        <span className="tool-result-detail-label">Years</span>
+                                                        <span className="tool-result-detail-value">{tool.years}</span>
+                                                    </div>
+                                                    <div className="tool-result-detail">
+                                                        <span className="tool-result-detail-label">Confidence</span>
+                                                        <span className="tool-result-detail-value">{tool.confidence}/5</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+                            )}
+
+                            <button className="back-btn" onClick={handleStartOver}>Start New Assessment</button>
+                        </div>
+                    </div>
+                );
+            }
+
+            return (
+                <div className="container">
+                    <div className="header">
+                        <h1>Consultant Skills Assessment</h1>
+                        <p>Help us understand your expertise and experience</p>
+                    </div>
+
+                    <div className="card">
+                        <div className="form-group">
+                            <label>Select Your Primary Job Sector</label>
+                            <select 
+                                value={selectedJob} 
+                                onChange={(e) => {
+                                    setSelectedJob(e.target.value);
+                                    setOpenCategories({});
+                                    setSelectedTools({});
+                                    setNonToolData({});
+                                }}
+                            >
+                                <option value="">-- Choose a sector --</option>
+                                <option value="IT">Information Technology</option>
+                                <option value="E-Commerce">E-Commerce</option>
+                                <option value="Finance Director">Finance Director</option>
+                            </select>
+                        </div>
+
+                        {selectedJob && (
+                            <div className="category-section">
+                                {Object.keys(jobData[selectedJob]).map(category => {
+                                    const categoryData = jobData[selectedJob][category];
+                                    const isOpen = openCategories[category];
+
+                                    return (
+                                        <div key={category} style={{ marginBottom: '1.5rem' }}>
+                                            <div 
+                                                className="category-header"
+                                                onClick={() => toggleCategory(category)}
+                                            >
+                                                <h3>{category}</h3>
+                                                <span className={`chevron ${isOpen ? 'open' : ''}`}>▼</span>
+                                            </div>
+
+                                            {isOpen && (
+                                                <div className="category-content">
+                                                    {categoryData.hasTools ? (
+                                                        // Render tool checkboxes
+                                                        categoryData.tools.map(tool => {
+                                                            const key = `${category}|${tool}`;
+                                                            const isSelected = selectedTools[key];
+
+                                                            return (
+                                                                <div key={tool} className="tool-item">
+                                                                    <div className="tool-checkbox">
+                                                                        <input
+                                                                            type="checkbox"
+                                                                            id={key}
+                                                                            checked={!!isSelected}
+                                                                            onChange={() => handleToolToggle(category, tool)}
+                                                                        />
+                                                                        <label htmlFor={key}>{tool}</label>
+                                                                    </div>
+
+                                                                    {isSelected && (
+                                                                        <div className="tool-inputs">
+                                                                            <div className="input-group">
+                                                                                <label>Years of Experience</label>
+                                                                                <input
+                                                                                    type="number"
+                                                                                    min="0"
+                                                                                    step="0.5"
+                                                                                    value={isSelected.years}
+                                                                                    onChange={(e) => handleToolUpdate(category, tool, 'years', e.target.value)}
+                                                                                />
+                                                                            </div>
+
+                                                                            <div className="confidence-slider">
+                                                                                <label>Confidence Level</label>
+                                                                                <div className="slider-container">
+                                                                                    <input
+                                                                                        type="range"
+                                                                                        min="1"
+                                                                                        max="5"
+                                                                                        step="1"
+                                                                                        value={isSelected.confidence}
+                                                                                        onChange={(e) => handleToolUpdate(category, tool, 'confidence', e.target.value)}
+                                                                                    />
+                                                                                    <span className="slider-value">{isSelected.confidence}</span>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    )}
+                                                                </div>
+                                                            );
+                                                        })
+                                                    ) : (
+                                                        // Render non-tool fields
+                                                        <div className="non-tool-section">
+                                                            <h4>Experience Details</h4>
+                                                            {categoryData.fields.map(field => {
+                                                                const key = `${category}|${field.key}`;
+                                                                return (
+                                                                    <div key={field.key} className="input-group" style={{ marginBottom: '1rem' }}>
+                                                                        <label>{field.name}</label>
+                                                                        <input
+                                                                            type="number"
+                                                                            min="0"
+                                                                            step="0.5"
+                                                                            value={nonToolData[key] || ''}
+                                                                            onChange={(e) => handleNonToolUpdate(category, field.key, e.target.value)}
+                                                                            placeholder="Enter years or count"
+                                                                        />
+                                                                    </div>
+                                                                );
+                                                            })}
+                                                        </div>
+                                                    )}
+                                                </div>
+                                            )}
+                                        </div>
+                                    );
+                                })}
+
+                                <button className="submit-btn" onClick={calculateResults}>
+                                    Generate Assessment Results
+                                </button>
+                            </div>
+                        )}
+                    </div>
+                </div>
+            );
+        }
+
+        ReactDOM.render(<App />, document.getElementById('root'));
+    </script>
+</body>
+</html>
